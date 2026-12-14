@@ -1,0 +1,40 @@
+{
+  "baseline": [
+    "2026-10-19",
+    "2026-10-25"
+  ],
+  "window": [
+    "2026-10-26",
+    "2026-11-01"
+  ],
+  "expectations": [
+    {
+      "product": 0,
+      "metric": "sales_ratio",
+      "operator": "lt",
+      "threshold": 0.65,
+      "cause": "demand_decline"
+    },
+    {
+      "product": 1,
+      "metric": "lost_units",
+      "operator": "gt",
+      "threshold": 0,
+      "cause": "no_receipts"
+    },
+    {
+      "product": 2,
+      "metric": "ad_conversion",
+      "operator": "lt",
+      "threshold": 0.04,
+      "cause": "paid_conversion_decline"
+    },
+    {
+      "product": 3,
+      "metric": "reply_minutes_ratio",
+      "operator": "gt",
+      "threshold": 3,
+      "cause": "service_delay"
+    }
+  ]
+}

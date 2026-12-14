@@ -1,0 +1,514 @@
+{
+  "product": {
+    "sheet": "D_产品",
+    "file": "q3_product.csv",
+    "fields": {
+      "product_id": "INTEGER",
+      "sku": "TEXT",
+      "name": "TEXT",
+      "product_type": "TEXT",
+      "spec": "TEXT",
+      "serial_required": "INTEGER",
+      "lifecycle_status": "TEXT"
+    },
+    "keys": [
+      "product_id"
+    ],
+    "refs": {}
+  },
+  "warehouse": {
+    "sheet": "D_仓库",
+    "file": "q3_warehouse.csv",
+    "fields": {
+      "warehouse_id": "INTEGER",
+      "warehouse_code": "TEXT",
+      "name": "TEXT",
+      "timezone_name": "TEXT",
+      "status": "TEXT"
+    },
+    "keys": [
+      "warehouse_id"
+    ],
+    "refs": {}
+  },
+  "vendor": {
+    "sheet": "D_供应商",
+    "file": "vendor.csv",
+    "fields": {
+      "vendor_id": "INTEGER",
+      "vendor_code": "TEXT",
+      "name": "TEXT",
+      "payment_terms": "TEXT",
+      "status": "TEXT"
+    },
+    "keys": [
+      "vendor_id"
+    ],
+    "refs": {}
+  },
+  "channel": {
+    "sheet": "D_渠道",
+    "file": "channel.csv",
+    "fields": {
+      "channel_id": "INTEGER",
+      "marketplace": "TEXT",
+      "store_code": "TEXT",
+      "timezone_name": "TEXT"
+    },
+    "keys": [
+      "channel_id"
+    ],
+    "refs": {}
+  },
+  "q2_platform_order": {
+    "sheet": "Q2_平台订单",
+    "file": "q2_independent_export.csv",
+    "fields": {
+      "channel_id": "INTEGER",
+      "external_order_id": "TEXT",
+      "ordered_at": "TEXT",
+      "source_updated_at": "TEXT",
+      "status": "TEXT",
+      "currency": "TEXT",
+      "order_total": "TEXT"
+    },
+    "keys": [
+      "channel_id",
+      "external_order_id"
+    ],
+    "refs": {
+      "channel_id": [
+        "channel",
+        "channel_id"
+      ]
+    }
+  },
+  "q2_local_order": {
+    "sheet": "Q2_本地订单",
+    "file": "q2_current_orders.csv",
+    "fields": {
+      "channel_id": "INTEGER",
+      "external_order_id": "TEXT",
+      "ordered_at": "TEXT",
+      "source_updated_at": "TEXT",
+      "status": "TEXT",
+      "currency": "TEXT",
+      "order_total": "TEXT"
+    },
+    "keys": [
+      "channel_id",
+      "external_order_id"
+    ],
+    "refs": {
+      "channel_id": [
+        "channel",
+        "channel_id"
+      ]
+    }
+  },
+  "q2_page_log": {
+    "sheet": "Q2_抓取日志",
+    "file": "q2_page_log.csv",
+    "fields": {
+      "page_log_id": "INTEGER",
+      "run_id": "INTEGER",
+      "page_no": "INTEGER",
+      "attempt": "INTEGER",
+      "http_status": "INTEGER?",
+      "row_count": "INTEGER",
+      "next_cursor": "INTEGER?",
+      "status": "TEXT",
+      "error_message": "TEXT?"
+    },
+    "keys": [
+      "page_log_id"
+    ],
+    "refs": {}
+  },
+  "inventory_lot": {
+    "sheet": "Q3_库存批次",
+    "file": "q3_inventory_lot.csv",
+    "fields": {
+      "lot_id": "INTEGER",
+      "lot_code": "TEXT",
+      "product_id": "INTEGER",
+      "source_receipt_line_id": "INTEGER",
+      "unit_cost": "TEXT",
+      "currency": "TEXT",
+      "condition_code": "TEXT",
+      "received_at": "TEXT"
+    },
+    "keys": [
+      "lot_id"
+    ],
+    "refs": {
+      "product_id": [
+        "product",
+        "product_id"
+      ]
+    }
+  },
+  "stock_balance": {
+    "sheet": "Q3_当前库存",
+    "file": "q3_stock_balance.csv",
+    "fields": {
+      "balance_id": "INTEGER",
+      "warehouse_id": "INTEGER",
+      "lot_id": "INTEGER",
+      "stock_bucket": "TEXT",
+      "quantity": "INTEGER"
+    },
+    "keys": [
+      "balance_id"
+    ],
+    "refs": {
+      "lot_id": [
+        "inventory_lot",
+        "lot_id"
+      ],
+      "warehouse_id": [
+        "warehouse",
+        "warehouse_id"
+      ]
+    }
+  },
+  "serialized_unit": {
+    "sheet": "Q3_序列号",
+    "file": "q3_serialized_unit.csv",
+    "fields": {
+      "unit_id": "INTEGER",
+      "serial_no": "TEXT",
+      "current_product_id": "INTEGER",
+      "current_lot_id": "INTEGER",
+      "warehouse_id": "INTEGER",
+      "status": "TEXT"
+    },
+    "keys": [
+      "unit_id"
+    ],
+    "refs": {
+      "warehouse_id": [
+        "warehouse",
+        "warehouse_id"
+      ],
+      "current_lot_id": [
+        "inventory_lot",
+        "lot_id"
+      ],
+      "current_product_id": [
+        "product",
+        "product_id"
+      ]
+    }
+  },
+  "bom": {
+    "sheet": "Q3_配置BOM",
+    "file": "q3_bom.csv",
+    "fields": {
+      "bom_id": "INTEGER",
+      "output_product_id": "INTEGER",
+      "version": "INTEGER",
+      "status": "TEXT",
+      "valid_from": "TEXT"
+    },
+    "keys": [
+      "bom_id"
+    ],
+    "refs": {
+      "output_product_id": [
+        "product",
+        "product_id"
+      ]
+    }
+  },
+  "bom_line": {
+    "sheet": "Q3_配置明细",
+    "file": "q3_bom_line.csv",
+    "fields": {
+      "bom_line_id": "INTEGER",
+      "bom_id": "INTEGER",
+      "product_id": "INTEGER",
+      "flow": "TEXT",
+      "quantity": "INTEGER",
+      "allocated_unit_value": "TEXT"
+    },
+    "keys": [
+      "bom_line_id"
+    ],
+    "refs": {
+      "product_id": [
+        "product",
+        "product_id"
+      ],
+      "bom_id": [
+        "bom",
+        "bom_id"
+      ]
+    }
+  },
+  "work_order": {
+    "sheet": "Q3_升级工单",
+    "file": "q3_work_order.csv",
+    "fields": {
+      "work_order_id": "INTEGER",
+      "work_order_no": "TEXT",
+      "bom_id": "INTEGER",
+      "warehouse_id": "INTEGER",
+      "unit_id": "INTEGER",
+      "sales_order_line_id": "INTEGER",
+      "status": "TEXT"
+    },
+    "keys": [
+      "work_order_id"
+    ],
+    "refs": {
+      "sales_order_line_id": [
+        "sales_order_line",
+        "sales_order_line_id"
+      ],
+      "unit_id": [
+        "serialized_unit",
+        "unit_id"
+      ],
+      "warehouse_id": [
+        "warehouse",
+        "warehouse_id"
+      ],
+      "bom_id": [
+        "bom",
+        "bom_id"
+      ]
+    }
+  },
+  "sales_order": {
+    "sheet": "Q3_销售订单",
+    "file": "q3_sales_order.csv",
+    "fields": {
+      "sales_order_id": "INTEGER",
+      "channel_id": "INTEGER",
+      "external_order_id": "TEXT",
+      "currency": "TEXT",
+      "status": "TEXT",
+      "order_total": "TEXT",
+      "ordered_at": "TEXT",
+      "source_updated_at": "TEXT"
+    },
+    "keys": [
+      "sales_order_id"
+    ],
+    "refs": {
+      "channel_id": [
+        "channel",
+        "channel_id"
+      ]
+    }
+  },
+  "sales_order_line": {
+    "sheet": "Q3_销售明细",
+    "file": "q3_sales_order_line.csv",
+    "fields": {
+      "sales_order_line_id": "INTEGER",
+      "sales_order_id": "INTEGER",
+      "external_line_id": "TEXT",
+      "product_id": "INTEGER",
+      "ordered_qty": "INTEGER",
+      "cancelled_qty": "INTEGER",
+      "unit_price": "TEXT",
+      "status": "TEXT"
+    },
+    "keys": [
+      "sales_order_line_id"
+    ],
+    "refs": {
+      "product_id": [
+        "product",
+        "product_id"
+      ],
+      "sales_order_id": [
+        "sales_order",
+        "sales_order_id"
+      ]
+    }
+  },
+  "sales_order_charge": {
+    "sheet": "Q3_订单费用",
+    "file": "q3_sales_order_charge.csv",
+    "fields": {
+      "charge_id": "INTEGER",
+      "sales_order_id": "INTEGER",
+      "charge_type": "TEXT",
+      "amount": "TEXT",
+      "currency": "TEXT",
+      "status": "TEXT",
+      "posted_at": "TEXT"
+    },
+    "keys": [
+      "charge_id"
+    ],
+    "refs": {
+      "sales_order_id": [
+        "sales_order",
+        "sales_order_id"
+      ]
+    }
+  },
+  "q3_assumptions": {
+    "sheet": "Q3_题目假设",
+    "file": "q3_assumptions.csv",
+    "fields": {
+      "parameter": "TEXT",
+      "value": "TEXT",
+      "unit": "TEXT",
+      "meaning": "TEXT"
+    },
+    "keys": [
+      "parameter"
+    ],
+    "refs": {}
+  },
+  "demand_history": {
+    "sheet": "Q4_历史需求",
+    "file": "q4_demand_history.csv",
+    "fields": {
+      "history_id": "INTEGER",
+      "product_id": "INTEGER",
+      "warehouse_id": "INTEGER",
+      "channel_id": "INTEGER",
+      "week_start": "TEXT",
+      "ordered_qty": "INTEGER",
+      "cancelled_qty": "INTEGER",
+      "shipped_qty": "INTEGER",
+      "returned_qty": "INTEGER",
+      "in_stock_days": "INTEGER",
+      "promo_factor": "TEXT",
+      "cogs": "TEXT"
+    },
+    "keys": [
+      "history_id"
+    ],
+    "refs": {
+      "channel_id": [
+        "channel",
+        "channel_id"
+      ],
+      "warehouse_id": [
+        "warehouse",
+        "warehouse_id"
+      ],
+      "product_id": [
+        "product",
+        "product_id"
+      ]
+    }
+  },
+  "inventory_snapshot": {
+    "sheet": "Q4_库存快照",
+    "file": "q4_inventory_snapshot.csv",
+    "fields": {
+      "snapshot_id": "INTEGER",
+      "product_id": "INTEGER",
+      "warehouse_id": "INTEGER",
+      "as_of": "TEXT",
+      "on_hand": "INTEGER",
+      "reserved": "INTEGER",
+      "blocked": "INTEGER"
+    },
+    "keys": [
+      "snapshot_id"
+    ],
+    "refs": {
+      "warehouse_id": [
+        "warehouse",
+        "warehouse_id"
+      ],
+      "product_id": [
+        "product",
+        "product_id"
+      ]
+    }
+  },
+  "inbound_schedule": {
+    "sheet": "Q4_在途到货",
+    "file": "q4_inbound_schedule.csv",
+    "fields": {
+      "inbound_id": "INTEGER",
+      "product_id": "INTEGER",
+      "warehouse_id": "INTEGER",
+      "open_qty": "INTEGER",
+      "eta": "TEXT",
+      "status": "TEXT"
+    },
+    "keys": [
+      "inbound_id"
+    ],
+    "refs": {
+      "warehouse_id": [
+        "warehouse",
+        "warehouse_id"
+      ],
+      "product_id": [
+        "product",
+        "product_id"
+      ]
+    }
+  },
+  "supply_policy": {
+    "sheet": "Q4_供应策略",
+    "file": "q4_supply_policy.csv",
+    "fields": {
+      "policy_id": "INTEGER",
+      "product_id": "INTEGER",
+      "warehouse_id": "INTEGER",
+      "vendor_id": "INTEGER",
+      "lead_weeks": "TEXT",
+      "lead_std_weeks": "TEXT",
+      "review_weeks": "TEXT",
+      "service_z": "TEXT",
+      "moq": "INTEGER",
+      "pack_size": "INTEGER",
+      "make_or_buy": "TEXT",
+      "effective_from": "TEXT"
+    },
+    "keys": [
+      "policy_id"
+    ],
+    "refs": {
+      "vendor_id": [
+        "vendor",
+        "vendor_id"
+      ],
+      "warehouse_id": [
+        "warehouse",
+        "warehouse_id"
+      ],
+      "product_id": [
+        "product",
+        "product_id"
+      ]
+    }
+  },
+  "inventory_value_daily": {
+    "sheet": "Q4_每日库存金额",
+    "file": "q4_inventory_value_daily.csv",
+    "fields": {
+      "value_id": "INTEGER",
+      "product_id": "INTEGER",
+      "warehouse_id": "INTEGER",
+      "value_date": "TEXT",
+      "inventory_value": "TEXT"
+    },
+    "keys": [
+      "value_id"
+    ],
+    "refs": {
+      "warehouse_id": [
+        "warehouse",
+        "warehouse_id"
+      ],
+      "product_id": [
+        "product",
+        "product_id"
+      ]
+    }
+  }
+}

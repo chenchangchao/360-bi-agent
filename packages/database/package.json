@@ -1,0 +1,7 @@
+{
+  "name": "@bi/database",
+  "private": true,
+  "dependencies": {
+    "drizzle-orm": "^0.45.0"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "@bi/api",
+  "private": true,
+  "dependencies": {
+    "fastify": "^5.6.0",
+    "drizzle-orm": "^0.45.0",
+    "postgres": "^3.4.7",
+    "@fastify/cookie": "^11.0.0",
+    "@fastify/rate-limit": "^10.3.0"
+  }
+}
